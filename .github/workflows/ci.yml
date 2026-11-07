@@ -13,6 +13,9 @@ concurrency:
 jobs:
   test-and-build:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [20, 22]
 
     steps:
       - name: Checkout
@@ -24,14 +27,17 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: ${{ matrix.node-version }}
           cache: pnpm
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Verify workspace
+      - name: Verify workspace (Build & Test)
         run: pnpm verify
+
+      - name: Verify Test Coverage Thresholds
+        run: pnpm test:coverage
 
       - name: Verify API Surface
         run: pnpm run api:extract

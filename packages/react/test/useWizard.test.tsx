@@ -421,4 +421,57 @@ describe("useWizard", () => {
 
     await view.cleanup();
   });
+
+  it("gates next() progression on step schema validation", async () => {
+    let wizardApi!: ReturnType<typeof useWizard>;
+
+    const stepSchema = {
+      validate: vi.fn(async (values: Record<string, any>) => {
+        if (values.promo !== "VALID") {
+          return { success: false, issues: [{ name: "promo", message: "Invalid promo" }] };
+        }
+        return { success: true, values };
+      }),
+    };
+
+    function TestComponent() {
+      const form = useForm();
+      wizardApi = useWizard({
+        form,
+        steps: [
+          { id: "step1", schema: stepSchema },
+          { id: "step2" },
+        ],
+      });
+
+      return (
+        <form ref={form.formRef}>
+          <input name="promo" defaultValue="BAD" />
+        </form>
+      );
+    }
+
+    const view = await renderReact(<TestComponent />);
+
+    let res: boolean | undefined;
+    await act(async () => {
+      res = await wizardApi.next();
+    });
+    expect(res).toBe(false);
+    expect(wizardApi.currentStep).toBe(0);
+
+    const input = view.container.querySelector("input[name='promo']") as HTMLInputElement;
+    await act(async () => {
+      input.value = "VALID";
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+
+    await act(async () => {
+      res = await wizardApi.next();
+    });
+    expect(res).toBe(true);
+    expect(wizardApi.currentStep).toBe(1);
+
+    await view.cleanup();
+  });
 });

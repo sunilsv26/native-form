@@ -208,4 +208,34 @@ describe("useForm", () => {
 
     await view.cleanup();
   });
+
+  it("supports watch() on unmounted form and safely returns empty fallbacks", async () => {
+    let capturedForm!: ReturnType<typeof useForm>;
+
+    function UnmountedProbe() {
+      const form = useForm();
+      capturedForm = form;
+      // Intentionally NOT attaching ref to any <form> element
+      return <div>Unmounted</div>;
+    }
+
+    const view = await renderReact(<UnmountedProbe />);
+
+    // Watch single field on unmounted form returns undefined
+    expect(capturedForm.watch("role")).toBeUndefined();
+
+    // Watch array of fields returns record of undefined values
+    expect(capturedForm.watch(["role", "tier"])).toEqual({
+      role: undefined,
+      tier: undefined,
+    });
+
+    // Watch all values returns empty object
+    expect(capturedForm.watch()).toEqual({});
+
+    // Watch with selector function passes unmounted formState
+    expect(capturedForm.watch((s) => s.dirty)).toBe(false);
+
+    await view.cleanup();
+  });
 });

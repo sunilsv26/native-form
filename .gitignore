@@ -30,6 +30,11 @@ Thumbs.db
 .vscode/
 .idea/
 
+# coverage
+coverage
+**/coverage
+*.lcov
+
 # docs
 docs/BACKLOG_EXECUTION_PLAN.md
 docs/ISSUE_BACKLOG.md

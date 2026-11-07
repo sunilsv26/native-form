@@ -98,4 +98,42 @@ describe("FieldNode", () => {
       dirty: true,
     });
   });
+
+  it("handles validating state flags", () => {
+    const input = document.createElement("input");
+    input.name = "username";
+    const node = new FieldNode(input);
+    node.register("");
+
+    expect(node.isValidating).toBe(false);
+    node.setValidating(true);
+    expect(node.isValidating).toBe(true);
+    expect(node.getState().validating).toBe(true);
+  });
+
+  it("computes dirty state correctly for array values", () => {
+    const select = document.createElement("select");
+    select.multiple = true;
+    select.name = "roles";
+
+    const node = new FieldNode(select);
+    node.register(["admin", "editor"]);
+    expect(node.getState().dirty).toBe(false);
+
+    // Same elements, same order
+    node.updateValue(["admin", "editor"]);
+    expect(node.getState().dirty).toBe(false);
+
+    // Different length
+    node.updateValue(["admin"]);
+    expect(node.getState().dirty).toBe(true);
+
+    // Same length, different element
+    node.updateValue(["admin", "viewer"]);
+    expect(node.getState().dirty).toBe(true);
+
+    // Array compared to non-array
+    node.updateValue("admin");
+    expect(node.getState().dirty).toBe(true);
+  });
 });

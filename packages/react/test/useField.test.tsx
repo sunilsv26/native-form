@@ -193,4 +193,32 @@ describe("useField", () => {
 
     await view.cleanup();
   });
+
+  it("handles multi-value array fields such as select multiple", async () => {
+    let capturedField!: ReturnType<typeof useField>;
+
+    function MultiFieldProbe() {
+      const form = useForm();
+      capturedField = useField({ form, name: "tags" });
+
+      return (
+        <form ref={form.formRef}>
+          <select name="tags" multiple defaultValue={["react", "forms"]}>
+            <option value="react">React</option>
+            <option value="forms">Forms</option>
+            <option value="vue">Vue</option>
+          </select>
+        </form>
+      );
+    }
+
+    const view = await renderReact(<MultiFieldProbe />);
+
+    expect(capturedField.value).toEqual(["react", "forms"]);
+    expect(capturedField.name).toBe("tags");
+    expect(capturedField.mounted).toBe(true);
+    expect(capturedField.dirty).toBe(false);
+
+    await view.cleanup();
+  });
 });

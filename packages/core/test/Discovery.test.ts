@@ -115,4 +115,31 @@ describe("Discovery", () => {
     expect(changeCount).toBe(changesBeforeSecondPass);
     expect(registry.get("speed")?.element).toBe(radio2);
   });
+
+  it("retains registered checkbox when multiple checkboxes share the same name in the form", () => {
+    const form = document.createElement("form");
+    const checkbox1 = document.createElement("input");
+    checkbox1.type = "checkbox";
+    checkbox1.name = "interests";
+    checkbox1.value = "coding";
+
+    const checkbox2 = document.createElement("input");
+    checkbox2.type = "checkbox";
+    checkbox2.name = "interests";
+    checkbox2.value = "music";
+
+    form.append(checkbox1, checkbox2);
+
+    const discovery = new Discovery();
+    const registry = new FieldRegistry();
+
+    discovery.discover(form, registry);
+
+    // Should retain first registered checkbox rather than thrashing/replacing
+    expect(registry.get("interests")?.element).toBe(checkbox1);
+
+    // Re-discovering should keep it stable
+    discovery.discover(form, registry);
+    expect(registry.get("interests")?.element).toBe(checkbox1);
+  });
 });

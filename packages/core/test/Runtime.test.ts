@@ -2394,6 +2394,52 @@ describe("Runtime", () => {
       runtime.unmount();
       form.remove();
     });
+
+    it("throws when calling validateFields on unmounted runtime", async () => {
+      const runtime = new Runtime();
+      await expect(runtime.validateFields(["username"])).rejects.toThrow(
+        "Runtime is not mounted.",
+      );
+    });
+
+    it("returns empty values on unmounted runtime getFormState", () => {
+      const runtime = new Runtime({
+        preserveUnmountedValues: true,
+        nesting: "nested",
+      });
+      const state = runtime.getFormState();
+      expect(state.values).toEqual({});
+      expect(state.dirty).toBe(false);
+      expect(state.valid).toBe(true);
+    });
+
+    it("safely ignores bubbling events on non-form elements and handles async validator path resolution", async () => {
+      const form = createForm(`
+        <div id="wrapper">
+          <input name="users[0].email" value="test@test.com" />
+          <button type="button" id="btn">Click</button>
+        </div>
+      `);
+      const mockValidator = vi.fn().mockResolvedValue(undefined);
+      const runtime = new Runtime({
+        asyncValidators: {
+          "users.0.email": mockValidator,
+        },
+      });
+      runtime.mount(form);
+
+      // Bubbling input event from a button/div should safely be ignored
+      const btn = form.querySelector("#btn")!;
+      btn.dispatchEvent(new Event("input", { bubbles: true }));
+      btn.dispatchEvent(new Event("change", { bubbles: true }));
+
+      // validate targeted fields with bracket notation resolving dot-notation asyncValidator
+      const res = await runtime.validateFields(["users[0].email"]);
+      expect(res.success).toBe(true);
+
+      runtime.unmount();
+      form.remove();
+    });
   });
 });
 

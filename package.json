@@ -6,6 +6,7 @@
     "build": "turbo build",
     "dev": "turbo dev",
     "test": "turbo test",
+    "test:coverage": "turbo run test:coverage",
     "verify": "turbo build && turbo test",
     "release": "pnpm verify && pnpm publish -r --access public",
     "type:audit": "pnpm run build",

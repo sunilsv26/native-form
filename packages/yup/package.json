@@ -1,6 +1,6 @@
 {
   "name": "@native-form/yup",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Yup schema validation adapter for Native Form.",
   "license": "MIT",
   "type": "module",

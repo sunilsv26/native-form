@@ -2,6 +2,29 @@
 
 All notable changes to this project are documented in this file.
 
+## 0.1.6 - 2026-11-07
+
+### Added
+
+- Native UI component library compatibility for `@native-form/core`:
+  - Hooked programmatic `.value` and `.checked` assignments with microtask coalescing to automatically detect changes made by UI libraries (e.g., Material UI, Radix UI, Shadcn, Headless UI) without requiring synthetic event wrappers.
+  - Radio group value resolution via browser-native `RadioNodeList` in `FieldNode` and `Serializer`, enabling seamless support for segmented controls and star ratings (e.g. `<Rating />`).
+- Architectural guardian skills (`architecture-guardian`, `backward-compatibility-guardian`, `regression-test-engineer`, `release-manager`, `component-library-integration-guardian`).
+- Zero-dependency bundle size enforcement (`tools/check-bundle-size.mjs`) and pre-release validation (`tools/verify-release.mjs`).
+
+### Fixed
+
+- Fixed MUI Select / dropdown validation errors not clearing when selecting an item from synthetic portal menus.
+- Fixed MUI Rating / radio groups returning `undefined` or `NaN` validation errors when selecting stars.
+- Fixed duplicate `field:change` and `field:update` events during form reset flows.
+
+### Verification
+
+- 318 / 318 tests passing across all packages.
+- Strict test coverage threshold gates enforced (`@native-form/core` >= 85%, `@native-form/react` >= 90%).
+- Bundle size budgets verified (< 18 KB core, < 8 KB react, < 800 B resolvers).
+- Pre-release tarball verification passed cleanly across all packages.
+
 ## 0.5.0-rc.1 - 2026-10-23
 
 ### Added

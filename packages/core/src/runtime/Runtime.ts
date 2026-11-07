@@ -169,6 +169,7 @@ export class Runtime<
   private preservedValuesStore: Record<string, NativeFormValue> = Object.create(null);
 
   private isSyncingFields = false;
+  private isResetting = false;
 
   private pipeline: ValidationPipeline<TValues>;
 
@@ -183,8 +184,13 @@ export class Runtime<
     // Subscribe to registry lifecycle changes so Runtime can emit events.
     this.registry.onChange = (e) => {
       if (e.type === "mount") {
+        e.field.onProgrammaticChange = (node) => {
+          if (this.isResetting) return;
+          this.processChangeFlow(node.element);
+        };
         this.emitFieldEvent({ type: "field:mount", field: e.field.name });
       } else {
+        e.field.onProgrammaticChange = undefined;
         this.emitFieldEvent({ type: "field:unmount", field: e.field.name });
       }
     };
@@ -198,6 +204,10 @@ export class Runtime<
     const values = this.extractCurrentValues() as unknown as NativeFormFlatValues;
 
     for (const field of this.registry.getAll()) {
+      field.onProgrammaticChange = (node) => {
+        if (this.isResetting) return;
+        this.processChangeFlow(node.element);
+      };
       field.register(values[field.name]);
     }
 
@@ -1150,15 +1160,20 @@ export class Runtime<
   }
 
   private handleReset = () => {
+    this.isResetting = true;
     this.clearDebounceTimers();
     this.abortAllValidations();
 
     queueMicrotask(() => {
-      if (!this.form) return;
+      if (!this.form) {
+        this.isResetting = false;
+        return;
+      }
 
       const values = this.extractCurrentValues() as unknown as NativeFormFlatValues;
 
       this.processResetFlow(values);
+      this.isResetting = false;
     });
   };
 

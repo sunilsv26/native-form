@@ -40,8 +40,21 @@ export class FieldNode {
         case "checkbox":
           return this.element.checked;
 
-        case "radio":
+        case "radio": {
+          const form = this.element.form;
+          if (form) {
+            const group = form.elements.namedItem(this.name);
+            if (
+              group &&
+              "value" in group &&
+              typeof (group as RadioNodeList).value === "string"
+            ) {
+              const val = (group as RadioNodeList).value;
+              return val !== "" ? val : undefined;
+            }
+          }
           return this.element.checked ? this.element.value : undefined;
+        }
 
         case "number":
         case "range":
@@ -96,6 +109,9 @@ export class FieldNode {
   }
 
   // --- New state API (replaces FieldStateStore) ---
+  public onProgrammaticChange?: (node: FieldNode) => void;
+  private unhookSetter?: () => void;
+
   register(initialValue?: NativeFormValue) {
     this.mounted = true;
     this.initialValue = initialValue;
@@ -104,10 +120,34 @@ export class FieldNode {
     this.touched = false;
     this.error = undefined;
     this.validating = false;
+
+    if (!this.unhookSetter) {
+      const unhookValue = hookProgrammaticValue(this.element, this, () => {
+        this.updateValue();
+        this.onProgrammaticChange?.(this);
+      });
+      const unhookChecked =
+        this.element instanceof HTMLInputElement &&
+        (this.element.type === "checkbox" || this.element.type === "radio")
+          ? hookProgrammaticChecked(this.element, this, () => {
+              this.updateValue();
+              this.onProgrammaticChange?.(this);
+            })
+          : undefined;
+
+      this.unhookSetter = () => {
+        unhookValue?.();
+        unhookChecked?.();
+      };
+    }
   }
 
   unregister() {
     this.mounted = false;
+    if (this.unhookSetter) {
+      this.unhookSetter();
+      this.unhookSetter = undefined;
+    }
   }
 
   getState(): FieldState {
@@ -193,4 +233,118 @@ function isEqualValue(
   }
 
   return left === right;
+}
+
+function hookProgrammaticValue(
+  element: NativeFormElement,
+  node: FieldNode,
+  onUpdate: () => void,
+): (() => void) | undefined {
+  if (
+    !(
+      element instanceof HTMLInputElement ||
+      element instanceof HTMLSelectElement ||
+      element instanceof HTMLTextAreaElement
+    )
+  ) {
+    return undefined;
+  }
+
+  let proto = Object.getPrototypeOf(element);
+  let descriptor: PropertyDescriptor | undefined;
+
+  while (proto && proto !== Object.prototype) {
+    descriptor = Object.getOwnPropertyDescriptor(proto, "value");
+    if (descriptor && descriptor.set) {
+      break;
+    }
+    proto = Object.getPrototypeOf(proto);
+  }
+
+  if (!descriptor || !descriptor.set) {
+    return undefined;
+  }
+
+  const originalSet = descriptor.set;
+  const originalGet = descriptor.get;
+
+  Object.defineProperty(element, "value", {
+    configurable: true,
+    enumerable: true,
+    get() {
+      return originalGet ? originalGet.call(element) : "";
+    },
+    set(val: string) {
+      const currentVal = originalGet ? originalGet.call(element) : undefined;
+      originalSet.call(element, val);
+      if (currentVal !== val) {
+        queueMicrotask(() => {
+          const domVal = originalGet ? originalGet.call(element) : undefined;
+          if (domVal !== undefined && domVal !== node.getState().value) {
+            onUpdate();
+          }
+        });
+      }
+    },
+  });
+
+  return () => {
+    try {
+      delete (element as any).value;
+    } catch {
+      // Ignored
+    }
+  };
+}
+
+function hookProgrammaticChecked(
+  element: HTMLInputElement,
+  node: FieldNode,
+  onUpdate: () => void,
+): (() => void) | undefined {
+  let proto = Object.getPrototypeOf(element);
+  let descriptor: PropertyDescriptor | undefined;
+
+  while (proto && proto !== Object.prototype) {
+    descriptor = Object.getOwnPropertyDescriptor(proto, "checked");
+    if (descriptor && descriptor.set) {
+      break;
+    }
+    proto = Object.getPrototypeOf(proto);
+  }
+
+  if (!descriptor || !descriptor.set) {
+    return undefined;
+  }
+
+  const originalSet = descriptor.set;
+  const originalGet = descriptor.get;
+
+  Object.defineProperty(element, "checked", {
+    configurable: true,
+    enumerable: true,
+    get() {
+      return originalGet ? originalGet.call(element) : false;
+    },
+    set(val: boolean) {
+      const currentVal = originalGet ? originalGet.call(element) : undefined;
+      originalSet.call(element, val);
+      if (currentVal !== val) {
+        queueMicrotask(() => {
+          const domVal = originalGet ? originalGet.call(element) : undefined;
+          if (domVal !== undefined && domVal !== node.getState().value) {
+            onUpdate();
+          }
+        });
+      }
+    },
+  });
+
+  return () => {
+    try {
+      delete (element as any).checked;
+    } catch {
+      // Ignored
+    }
+  };
 }

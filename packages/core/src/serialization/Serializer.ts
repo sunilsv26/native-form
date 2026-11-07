@@ -118,11 +118,24 @@ export class Serializer {
 
       // 2. Radio button group resolution
       if (!customExtractor && element instanceof HTMLInputElement && element.type === "radio") {
-        if (element.checked) {
-          values[name] = valueMode === "raw" ? (element.value || "on") : node.value;
-        } else if (!(name in values)) {
-          values[name] = undefined;
+        let radioValue: unknown = undefined;
+        const form = element.form;
+        if (form) {
+          const group = form.elements.namedItem(name);
+          if (
+            group &&
+            "value" in group &&
+            typeof (group as RadioNodeList).value === "string"
+          ) {
+            const listVal = (group as RadioNodeList).value;
+            radioValue = listVal !== "" ? (valueMode === "raw" ? listVal : node.value) : undefined;
+          }
         }
+        if (radioValue === undefined && element.checked) {
+          radioValue = valueMode === "raw" ? (element.value || "on") : node.value;
+        }
+
+        values[name] = radioValue;
         continue;
       }
 

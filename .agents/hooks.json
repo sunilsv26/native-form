@@ -1,0 +1,16 @@
+{
+  "native-form-hitl-gate": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ./scripts/safety-guard.mjs",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

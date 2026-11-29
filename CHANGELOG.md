@@ -2,6 +2,18 @@
 
 All notable changes to this project are documented in this file.
 
+## 0.1.7 - 2026-11-29
+
+### Fixed
+
+- Memoized the `errors` object reference returned by `Runtime.getFormState()` in `@native-form/core` when error keys and messages are unchanged, preventing unnecessary React re-renders with `useForm` object selectors (e.g., `selector: (s) => ({ errors: s.errors, submitting: s.submitting })`).
+
+### Added
+
+- Added `examples/react19-shadcn` playground demonstrating **Shadcn / Radix UI Select** (`@radix-ui/react-select`) + **React 19 `useActionState`** with zero `<Controller>` wrappers and a live render counter.
+- Added Antigravity native multi-agent TDD and release orchestration pipelines (`.agents/workflows/tdd_pipeline.py`, `.agents/workflows/release_audit.py`) and HITL safety hooks (`.agents/hooks.json`).
+- Updated GitHub and npm package READMEs (`@native-form/core`, `@native-form/react`) with verified bundle sizes, `318+` test metrics, and React 19 / Shadcn usage.
+
 ## 0.1.6 - 2026-11-07
 
 ### Added

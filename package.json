@@ -5,6 +5,7 @@
   "scripts": {
     "build": "turbo build",
     "dev": "turbo dev",
+    "dev:shadcn": "pnpm --filter \"./packages/*\" run build && pnpm --filter native-form-example-react19-shadcn dev",
     "test": "turbo test",
     "test:coverage": "turbo run test:coverage",
     "size:check": "node tools/check-bundle-size.mjs",

@@ -20,7 +20,7 @@ Traditional React form libraries force you to wrap every single field in state h
 Test the interactive playground directly in your browser without cloning or installing anything:
 
 👉 **[Launch 1-Click Interactive Playground on StackBlitz](https://stackblitz.com/github/sunilsv26/native-form?file=examples/vite/src/main.tsx)**
-👉 **[Explore Shadcn + Radix + React 19 `useActionState` Example](examples/react19-shadcn/src/main.tsx)**
+👉 **[Launch Shadcn + React 19 `useActionState` on StackBlitz](https://stackblitz.com/github/sunilsv26/native-form?file=examples/react19-shadcn/src/main.tsx&startScript=dev:shadcn)**
 
 ---
 

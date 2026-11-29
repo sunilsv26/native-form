@@ -166,6 +166,8 @@ export class Runtime<
 
   private errors: Record<string, string> = {};
 
+  private cachedErrors: Record<string, string> = {};
+
   private preservedValuesStore: Record<string, NativeFormValue> = Object.create(null);
 
   private isSyncingFields = false;
@@ -1482,6 +1484,31 @@ export class Runtime<
     }
   }
 
+  private getMemoizedErrors(): Record<string, string> {
+    const currentKeys = Object.keys(this.errors);
+    const cachedKeys = Object.keys(this.cachedErrors);
+
+    if (currentKeys.length === cachedKeys.length) {
+      let unchanged = true;
+      for (let i = 0; i < currentKeys.length; i += 1) {
+        const key = currentKeys[i];
+        if (
+          !Object.prototype.hasOwnProperty.call(this.cachedErrors, key) ||
+          this.cachedErrors[key] !== this.errors[key]
+        ) {
+          unchanged = false;
+          break;
+        }
+      }
+      if (unchanged) {
+        return this.cachedErrors;
+      }
+    }
+
+    this.cachedErrors = { ...this.errors };
+    return this.cachedErrors;
+  }
+
   getFormState(): RuntimeFormState {
     const fields = this.getFieldStates();
 
@@ -1491,7 +1518,7 @@ export class Runtime<
       valid: Object.keys(this.errors).length === 0,
       submitting: this.submitting,
       validating: this.validating || fields.some((field) => field.validating),
-      errors: { ...this.errors },
+      errors: this.getMemoizedErrors(),
       fields,
       values: this.extractCurrentValues() as unknown as NativeFormFlatValues,
     };

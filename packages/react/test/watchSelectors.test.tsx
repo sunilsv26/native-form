@@ -478,5 +478,40 @@ describe("watch and selector ergonomics (NF-018)", () => {
 
     await view.cleanup();
   });
+
+  it("does not re-render useForm with object selector { errors, submitting } on keystrokes when errors are unchanged", async () => {
+    const renderCount = vi.fn();
+
+    function FormApp() {
+      renderCount();
+      const form = useForm({
+        selector: (s) => ({ errors: s.errors, submitting: s.submitting }),
+      });
+
+      return (
+        <form ref={form.formRef}>
+          <input name="email" defaultValue="" />
+          <input name="bio" defaultValue="" />
+        </form>
+      );
+    }
+
+    const view = await renderReact(<FormApp />);
+    const bioInput = view.container.querySelector(
+      "input[name='bio']",
+    ) as HTMLInputElement;
+    const emailInput = view.container.querySelector(
+      "input[name='email']",
+    ) as HTMLInputElement;
+
+    const initialRenders = renderCount.mock.calls.length;
+
+    await typeInto(bioInput, "Hello");
+    await typeInto(emailInput, "a");
+
+    expect(renderCount.mock.calls.length).toBe(initialRenders);
+
+    await view.cleanup();
+  });
 });
 

@@ -2440,6 +2440,67 @@ describe("Runtime", () => {
       runtime.unmount();
       form.remove();
     });
+
+    it("memoizes errors object reference in getFormState when error keys and messages are unchanged", async () => {
+      const form = createForm(`
+        <input name="email" value="" />
+        <input name="name" value="" />
+      `);
+      const emailInput = form.elements.namedItem("email") as HTMLInputElement;
+      const nameInput = form.elements.namedItem("name") as HTMLInputElement;
+
+      const validator: Validator = {
+        validate(values: NativeFormValues) {
+          const email = String(values.email ?? "");
+          if (!email.includes("@")) {
+            return {
+              success: false,
+              issues: [{ name: "email", message: "Invalid email" }],
+            };
+          }
+          return { success: true, values };
+        },
+      };
+
+      const runtime = new Runtime({ validator, validateOn: "input" });
+      runtime.mount(form);
+
+      // Initial empty errors: repeated calls should return the same reference
+      const initialState1 = runtime.getFormState();
+      const initialState2 = runtime.getFormState();
+      expect(initialState1.errors).toEqual({});
+      expect(initialState1.errors).toBe(initialState2.errors);
+
+      // Trigger validation error on email
+      emailInput.value = "bad";
+      emailInput.dispatchEvent(new Event("input", { bubbles: true }));
+      await Promise.resolve();
+
+      const errorState1 = runtime.getFormState();
+      expect(errorState1.errors).toEqual({ email: "Invalid email" });
+      expect(errorState1.errors).not.toBe(initialState1.errors);
+
+      // Type into unrelated field while email error remains identical
+      nameInput.value = "Alice";
+      nameInput.dispatchEvent(new Event("input", { bubbles: true }));
+      await Promise.resolve();
+
+      const errorState2 = runtime.getFormState();
+      expect(errorState2.errors).toEqual({ email: "Invalid email" });
+      expect(errorState2.errors).toBe(errorState1.errors);
+
+      // Fix email so error is removed -> should return a new reference
+      emailInput.value = "alice@example.com";
+      emailInput.dispatchEvent(new Event("input", { bubbles: true }));
+      await Promise.resolve();
+
+      const resolvedState = runtime.getFormState();
+      expect(resolvedState.errors).toEqual({});
+      expect(resolvedState.errors).not.toBe(errorState2.errors);
+
+      runtime.unmount();
+      form.remove();
+    });
   });
 });
 

@@ -12,9 +12,9 @@ React hooks and components for Native Form — native HTML-first forms with zero
 
 ## Features
 
-- **Lightweight (~9.1 KB gzip standalone)**: Zero external runtime dependencies (only peer dependency on React).
-- **No `register()` Boilerplate**: Native `<input>`, `<select>`, and `<textarea>` controls just work via standard `name` attributes.
-- **Minimal Re-renders**: Uncontrolled DOM-first inputs mean typing never re-renders your entire form component tree unless validation error status transitions.
+- **Ultralight (~4.3 KB gzip)**: Zero external runtime dependencies (only peer dependency on React 18 or 19).
+- **No `register()` or `<Controller>` Boilerplate**: Native `<input>`, `<select>`, `<textarea>`, and third-party UI components (Shadcn/Radix UI, Material UI) work directly via standard `name` attributes.
+- **Zero Keystroke Re-renders**: Uncontrolled DOM-first inputs keep keystrokes in the browser DOM. Use `selector: (s) => s.errors` to skip form re-renders even on `dirty`/`touched` transitions.
 - **Granular Subscriptions (`useWatch`)**: Re-render only the specific components that need to react to field changes or validity.
 - **Field-Level State (`useField`)**: Track `touched`, `dirty`, `validating`, and `error` states for individual fields.
 - **Dynamic Field Arrays (`useFieldArray`)**: Append, prepend, insert, remove, swap, and move array items with automatic DOM synchronization.

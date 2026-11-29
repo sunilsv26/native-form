@@ -11,8 +11,8 @@ Framework-agnostic, zero-registration native HTML-first form runtime and validat
 
 ## Features
 
-- **Ultralight (~9.6 KB gzip)**: Zero third-party runtime dependencies. Built entirely on standard browser APIs (`FormData`, `MutationObserver`).
-- **Zero Manual Registration**: Form controls are discovered automatically from the DOM via their standard `name` attributes.
+- **Ultralight (~11.4 KB gzip)**: Zero third-party runtime dependencies. Built entirely on standard browser APIs (`FormData`, `MutationObserver`, `RadioNodeList`).
+- **Zero Manual Registration & Zero Controllers**: Form controls are discovered automatically via standard `name` attributes, with automatic detection of programmatic `.value`/`.checked` updates from UI libraries (MUI, Radix UI, Shadcn).
 - **Fast MutationObserver Sync**: Automatically detects dynamic field additions, removals, and DOM order changes without manual bindings.
 - **Typed & Native Serialization**: Extract raw string/FormData values or automatically coerce controls to typed numbers, booleans, and arrays.
 - **Nested Object Paths**: Built-in support for dot notation (`user.email`) and bracket notation (`items[0].name`).

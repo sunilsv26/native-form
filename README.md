@@ -5,7 +5,7 @@
 [![npm version](https://img.shields.io/npm/v/@native-form/core.svg?style=flat&color=0284c7)](https://www.npmjs.com/package/@native-form/core)
 [![npm downloads](https://img.shields.io/npm/dw/@native-form/core.svg?style=flat&color=10b981)](https://www.npmjs.com/package/@native-form/core)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
-[![Tests: 289 Passing](https://img.shields.io/badge/tests-289%20passing-success.svg)](https://github.com/sunilsv26/native-form)
+[![Tests: 318 Passing](https://img.shields.io/badge/tests-318%20passing-success.svg)](https://github.com/sunilsv26/native-form)
 [![TypeScript Strict](https://img.shields.io/badge/TypeScript-Strict-3178c6.svg)](https://github.com/sunilsv26/native-form)
 [![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/sunilsv26/native-form?file=examples/vite/src/main.tsx)
 
@@ -20,6 +20,7 @@ Traditional React form libraries force you to wrap every single field in state h
 Test the interactive playground directly in your browser without cloning or installing anything:
 
 👉 **[Launch 1-Click Interactive Playground on StackBlitz](https://stackblitz.com/github/sunilsv26/native-form?file=examples/vite/src/main.tsx)**
+👉 **[Explore Shadcn + Radix + React 19 `useActionState` Example](examples/react19-shadcn/src/main.tsx)**
 
 ---
 
@@ -58,7 +59,7 @@ Native Form is decoupled into lightweight, composable packages. Use the framewor
               ▼                    ▼                    ▼
    ┌─────────────────────┐ ┌───────────────┐ ┌────────────────────┐
    │  @native-form/react │ │ Schema Adapters│ │ Framework Adapters │
-   │ (React 18 & 19 Hooks│ │ (Zod/Yup/Vali)│ │   (Vue / Svelte)   │
+   │ (React 18 & 19 Hooks│ │ (Zod/Yup/Vali)│ │(Vue/Svelte Roadmap)│
    └─────────────────────┘ └───────────────┘ └────────────────────┘
 ```
 
@@ -154,6 +155,32 @@ export default function LoginPage() {
   );
 }
 ```
+
+---
+
+## 🧩 UI Libraries & React 19 `useActionState` (Zero `<Controller>`)
+
+Native Form `v0.1.6+` automatically tracks programmatic `.value`/`.checked` updates and native `RadioNodeList` groups, so **Shadcn/Radix UI** and **Material UI** work without `<Controller>` wrappers:
+
+```tsx
+const { formRef, formState } = useForm({
+  schema: zodResolver(workspaceSchema),
+  serializationMode: "typed",
+  // Zero keystroke re-renders: only re-render when validation errors change
+  selector: (s) => s.errors,
+  onSubmit: (values) => startTransition(() => submitAction(values)),
+});
+
+return (
+  <form ref={formRef} noValidate>
+    <Input name="workspaceName" />
+    <ShadcnSelect name="plan" options={plans} />
+    <button type="submit" disabled={isPending}>Create</button>
+  </form>
+);
+```
+
+See the full runnable demo in [`examples/react19-shadcn`](examples/react19-shadcn/src/main.tsx).
 
 ---
 

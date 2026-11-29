@@ -1,0 +1,141 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+  color: #09090b;
+  background: #f8fafc;
+  -webkit-font-smoothing: antialiased;
+}
+
+.shadcn-card {
+  background: #ffffff;
+  border: 1px solid #e4e4e7;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  padding: 24px;
+}
+
+.shadcn-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  margin-bottom: 8px;
+  color: #09090b;
+}
+
+.shadcn-input {
+  display: flex;
+  height: 40px;
+  width: 100%;
+  border-radius: 6px;
+  border: 1px solid #e4e4e7;
+  background: #ffffff;
+  padding: 8px 12px;
+  font-size: 14px;
+  color: #09090b;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.shadcn-input:focus {
+  outline: none;
+  border-color: #18181b;
+  box-shadow: 0 0 0 2px rgba(24, 24, 27, 0.12);
+}
+
+.shadcn-input[aria-invalid="true"] {
+  border-color: #ef4444;
+}
+
+.shadcn-select-trigger {
+  display: flex;
+  height: 40px;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 6px;
+  border: 1px solid #e4e4e7;
+  background: #ffffff;
+  padding: 8px 12px;
+  font-size: 14px;
+  color: #09090b;
+  cursor: pointer;
+}
+
+.shadcn-select-trigger[data-placeholder] {
+  color: #71717a;
+}
+
+.shadcn-select-trigger:focus {
+  outline: none;
+  border-color: #18181b;
+  box-shadow: 0 0 0 2px rgba(24, 24, 27, 0.12);
+}
+
+.shadcn-select-content {
+  overflow: hidden;
+  background: #ffffff;
+  border-radius: 8px;
+  border: 1px solid #e4e4e7;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  z-index: 50;
+  min-width: var(--radix-select-trigger-width);
+}
+
+.shadcn-select-viewport {
+  padding: 4px;
+}
+
+.shadcn-select-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-size: 14px;
+  color: #09090b;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+}
+
+.shadcn-select-item[data-highlighted] {
+  background: #f4f4f5;
+}
+
+.shadcn-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  width: 100%;
+  border-radius: 6px;
+  background: #18181b;
+  color: #fafafa;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 0 16px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.shadcn-button:hover:not(:disabled) {
+  background: #27272a;
+}
+
+.shadcn-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.shadcn-error {
+  font-size: 13px;
+  font-weight: 500;
+  color: #ef4444;
+  margin: 6px 0 0;
+}

@@ -33,6 +33,7 @@ export function App() {
   );
 
   const { formRef, formState } = useForm({
+    mode: "onSubmit",
     schema: zodResolver(workspaceSchema),
     serializationMode: "typed",
     selector: (s) => s.errors,

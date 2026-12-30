@@ -238,4 +238,64 @@ describe("useForm", () => {
 
     await view.cleanup();
   });
+
+  it("defaults to mode: 'onSubmit' so typing before submit causes zero re-renders", async () => {
+    let renderCount = 0;
+    let validateCalls = 0;
+
+    function DefaultModeForm() {
+      renderCount += 1;
+      const { formRef, formState } = useForm({
+        selector: (s) => s.errors,
+        validator: {
+          validate: (values) => {
+            validateCalls += 1;
+            const issues: Array<{ name: string; message: string }> = [];
+            if (!values.username || String(values.username).length < 3) {
+              issues.push({ name: "username", message: "Min 3 characters" });
+            }
+            if (!values.email || !String(values.email).includes("@")) {
+              issues.push({ name: "email", message: "Valid email required" });
+            }
+            return issues.length > 0
+              ? { success: false, issues }
+              : { success: true, data: values };
+          },
+        },
+      });
+
+      return (
+        <form ref={formRef}>
+          <input name="username" />
+          <input name="email" />
+          <span data-testid="errors">{JSON.stringify(formState.errors)}</span>
+        </form>
+      );
+    }
+
+    const view = await renderReact(<DefaultModeForm />);
+    const rendersAfterMount = renderCount;
+    const usernameInput = view.container.querySelector(
+      'input[name="username"]',
+    ) as HTMLInputElement;
+    const emailInput = view.container.querySelector(
+      'input[name="email"]',
+    ) as HTMLInputElement;
+
+    // Typing into multiple fields before submit must not validate or re-render
+    await act(async () => {
+      usernameInput.value = "a";
+      usernameInput.dispatchEvent(new Event("input", { bubbles: true }));
+      usernameInput.value = "alice";
+      usernameInput.dispatchEvent(new Event("input", { bubbles: true }));
+      emailInput.value = "alice@example.com";
+      emailInput.dispatchEvent(new Event("input", { bubbles: true }));
+      await Promise.resolve();
+    });
+
+    expect(validateCalls).toBe(0);
+    expect(renderCount).toBe(rendersAfterMount);
+
+    await view.cleanup();
+  });
 });

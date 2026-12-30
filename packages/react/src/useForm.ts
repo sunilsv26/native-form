@@ -101,7 +101,7 @@ export function useForm<
     }
 
     const runtime = new Runtime<TValues>({
-      mode: options.mode,
+      mode: options.mode ?? "onSubmit",
       reValidateMode: options.reValidateMode ?? "onChange",
       renderDomErrors: options.renderDomErrors ?? false,
       serializationMode: options.serializationMode,
@@ -175,7 +175,7 @@ export function useForm<
   useIsomorphicLayoutEffect(() => {
     if (runtimeRef.current) {
       runtimeRef.current.setOptions({
-        mode: options.mode,
+        mode: options.mode ?? "onSubmit",
         reValidateMode: options.reValidateMode,
         renderDomErrors: options.renderDomErrors ?? false,
         serializationMode: options.serializationMode,

@@ -13,6 +13,10 @@ Traditional React form libraries force you to wrap every single field in state h
 
 **Native Form** flips the paradigm: it treats the browser's native HTML5 DOM as the single source of truth. Form controls are automatically discovered via standard `name` attributes using `MutationObserver`, giving you **uncontrolled DOM performance**, pure HTML JSX, and automatic typed schema validation.
 
+<p align="center">
+  <img src="assets/demo.gif" alt="Native Form with Shadcn UI, Radix Select, Zod, and React 19 useActionState" width="540" />
+</p>
+
 ---
 
 ## ⚡️ Try It In 5 Seconds

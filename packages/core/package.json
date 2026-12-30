@@ -1,6 +1,6 @@
 {
   "name": "@native-form/core",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "description": "Framework-agnostic native HTML-first form runtime, discovery, and validation contracts.",
   "license": "MIT",
   "type": "module",

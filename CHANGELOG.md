@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented in this file.
 
+## 0.1.8 - 2026-12-30
+
+### Changed
+
+- Defaulted `useForm` validation `mode` in `@native-form/react` to `"onSubmit"` (while keeping `reValidateMode: "onChange"`), ensuring zero keystroke re-renders out of the box before form submission.
+
+### Documentation
+
+- Added an interactive demo GIF (`assets/demo.gif`) to the root `README.md` and `@native-form/react` README showcasing Shadcn UI, Radix Select, Zod, and React 19 `useActionState` with zero keystroke re-renders.
+- Polished GitHub and npm package READMEs (`@native-form/core`, `@native-form/react`, `@native-form/zod`, `@native-form/valibot`, `@native-form/yup`) with Vanilla JS usage, unified comparison table, and accurate gzip bundle sizes.
+
 ## 0.1.7 - 2026-11-29
 
 ### Fixed

@@ -1,6 +1,6 @@
 {
   "name": "@native-form/zod",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "description": "Zod schema validation adapter for Native Form.",
   "license": "MIT",
   "type": "module",

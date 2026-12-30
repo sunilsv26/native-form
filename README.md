@@ -3,7 +3,6 @@
 > **Zero-Registration, Native HTML-First Form Engine for Modern Web Apps.**
 
 [![npm version](https://img.shields.io/npm/v/@native-form/core.svg?style=flat&color=0284c7)](https://www.npmjs.com/package/@native-form/core)
-[![npm downloads](https://img.shields.io/npm/dw/@native-form/core.svg?style=flat&color=10b981)](https://www.npmjs.com/package/@native-form/core)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Tests: 318 Passing](https://img.shields.io/badge/tests-318%20passing-success.svg)](https://github.com/sunilsv26/native-form)
 [![TypeScript Strict](https://img.shields.io/badge/TypeScript-Strict-3178c6.svg)](https://github.com/sunilsv26/native-form)

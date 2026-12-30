@@ -4,9 +4,14 @@ React hooks and components for Native Form — native HTML-first forms with zero
 
 [![npm version](https://img.shields.io/npm/v/@native-form/react.svg)](https://www.npmjs.com/package/@native-form/react)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/sunilsv26/native-form?file=examples/vite/src/main.tsx)
 
 `@native-form/react` wraps the framework-agnostic `@native-form/core` runtime with React-idiomatic hooks, providing uncontrolled DOM performance without unnecessary re-renders.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/sunilsv26/native-form/main/assets/demo.gif" alt="Native Form with Shadcn UI, Radix Select, Zod, and React 19 useActionState" width="540" />
+</p>
+
+👉 **[Launch Interactive Playground (Shadcn + React 19 `useActionState`) on StackBlitz](https://stackblitz.com/github/sunilsv26/native-form?file=examples/react19-shadcn/src/main.tsx&startScript=dev:shadcn)**
 
 ---
 
@@ -97,7 +102,7 @@ import { z } from "zod";
 
 const schema = z.object({
   email: z.string().email("Enter a valid email"),
-  age: z.union([z.number(), z.string().regex(/^\d+$/).transform(Number)]),
+  age: z.number().min(18, "Must be at least 18"),
 });
 
 const form = useForm({

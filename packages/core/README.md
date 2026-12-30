@@ -7,6 +7,8 @@ Framework-agnostic, zero-registration native HTML-first form runtime and validat
 
 `@native-form/core` provides a headless, DOM-first runtime that works seamlessly across **any JavaScript environment** — including Vanilla JS, Vue.js, Svelte, Angular, Solid, or custom web components.
 
+Looking for React hooks? See [`@native-form/react`](https://www.npmjs.com/package/@native-form/react) or **[try the interactive StackBlitz playground](https://stackblitz.com/github/sunilsv26/native-form?file=examples/react19-shadcn/src/main.tsx&startScript=dev:shadcn)**.
+
 ---
 
 ## Features

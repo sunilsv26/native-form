@@ -27,27 +27,36 @@ import { z } from "zod";
 const loginSchema = z.object({
   email: z.string().email("Please enter a valid email address"),
   password: z.string().min(8, "Password must be at least 8 characters"),
-  age: z.union([z.number(), z.string().regex(/^\d+$/).transform(Number)]),
+  age: z.number().min(18, "Must be at least 18"),
 });
 
 export function LoginForm() {
-  const form = useForm({
+  const { formRef, formState } = useForm({
     schema: zodResolver(loginSchema),
+    serializationMode: "typed", // automatically coerces type="number" to JS numbers
     onSubmit: (values) => {
       console.log("Validated values:", values);
     },
   });
 
   return (
-    <form ref={form.formRef}>
+    <form ref={formRef} noValidate>
       <input name="email" type="email" />
+      {formState.errors.email && <p>{formState.errors.email}</p>}
+
       <input name="password" type="password" />
+      {formState.errors.password && <p>{formState.errors.password}</p>}
+
       <input name="age" type="number" />
+      {formState.errors.age && <p>{formState.errors.age}</p>}
+
       <button type="submit">Log In</button>
     </form>
   );
 }
 ```
+
+Works with both [`@native-form/react`](https://www.npmjs.com/package/@native-form/react) and [`@native-form/core`](https://www.npmjs.com/package/@native-form/core).
 
 ## License
 

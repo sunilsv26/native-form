@@ -71,9 +71,9 @@ Native Form is decoupled into lightweight, composable packages. Use the framewor
 | :--- | :--- | :--- |
 | **[`@native-form/react`](packages/react/README.md)** | Idiomatic React 18 & 19 hooks (`useForm`, `useField`, `useWizard`) | `npm i @native-form/react` |
 | **[`@native-form/core`](packages/core/README.md)** | Headless, framework-agnostic core DOM runtime & serializer | `npm i @native-form/core` |
-| **[`@native-form/zod`](packages/zod/README.md)** | Ultra-lightweight (~250B) Zod schema resolver | `npm i @native-form/zod zod` |
-| **[`@native-form/valibot`](packages/valibot/README.md)** | Ultra-lightweight (~540B) Valibot schema resolver | `npm i @native-form/valibot valibot` |
-| **[`@native-form/yup`](packages/yup/README.md)** | Ultra-lightweight (~250B) Yup schema resolver | `npm i @native-form/yup yup` |
+| **[`@native-form/zod`](packages/zod/README.md)** | Ultra-lightweight (~445B gzip) Zod schema resolver | `npm i @native-form/zod zod` |
+| **[`@native-form/valibot`](packages/valibot/README.md)** | Ultra-lightweight (~457B gzip) Valibot schema resolver | `npm i @native-form/valibot valibot` |
+| **[`@native-form/yup`](packages/yup/README.md)** | Ultra-lightweight (~519B gzip) Yup schema resolver | `npm i @native-form/yup yup` |
 
 ---
 

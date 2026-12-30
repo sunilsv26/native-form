@@ -30,7 +30,7 @@ const loginSchema = yup.object({
 });
 
 export function LoginForm() {
-  const form = useForm({
+  const { formRef, formState } = useForm({
     schema: yupResolver(loginSchema),
     onSubmit: (values) => {
       console.log("Validated values:", values);
@@ -38,14 +38,20 @@ export function LoginForm() {
   });
 
   return (
-    <form ref={form.formRef}>
+    <form ref={formRef} noValidate>
       <input name="email" type="email" />
+      {formState.errors.email && <p>{formState.errors.email}</p>}
+
       <input name="password" type="password" />
+      {formState.errors.password && <p>{formState.errors.password}</p>}
+
       <button type="submit">Log In</button>
     </form>
   );
 }
 ```
+
+Works with both [`@native-form/react`](https://www.npmjs.com/package/@native-form/react) and [`@native-form/core`](https://www.npmjs.com/package/@native-form/core).
 
 ## License
 

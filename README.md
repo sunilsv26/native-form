@@ -3,10 +3,10 @@
 > **Zero-Registration, Native HTML-First Form Engine for Modern Web Apps.**
 
 [![npm version](https://img.shields.io/npm/v/@native-form/core.svg?style=flat&color=0284c7)](https://www.npmjs.com/package/@native-form/core)
+[![bundle size](https://img.shields.io/bundlephobia/minzip/@native-form/core?style=flat&color=10b981&label=core%20size)](https://bundlephobia.com/package/@native-form/core)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Tests: 318 Passing](https://img.shields.io/badge/tests-318%20passing-success.svg)](https://github.com/sunilsv26/native-form)
 [![TypeScript Strict](https://img.shields.io/badge/TypeScript-Strict-3178c6.svg)](https://github.com/sunilsv26/native-form)
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/sunilsv26/native-form?file=examples/vite/src/main.tsx)
 
 Traditional React form libraries force you to wrap every single field in state hooks or registration spreads (`{...register('email')}`) and custom `<Controller>` wrappers. 
 
@@ -22,20 +22,21 @@ Traditional React form libraries force you to wrap every single field in state h
 
 Test the interactive playground directly in your browser without cloning or installing anything:
 
-👉 **[Launch 1-Click Interactive Playground on StackBlitz](https://stackblitz.com/github/sunilsv26/native-form?file=examples/vite/src/main.tsx)**
-👉 **[Launch Shadcn + React 19 `useActionState` on StackBlitz](https://stackblitz.com/github/sunilsv26/native-form?file=examples/react19-shadcn/src/main.tsx&startScript=dev:shadcn)**
+👉 **[Launch Interactive Playground (Shadcn + React 19 `useActionState`) on StackBlitz](https://stackblitz.com/github/sunilsv26/native-form?file=examples/react19-shadcn/src/main.tsx&startScript=dev:shadcn)**
 
 ---
 
-## 🥊 The Developer Experience Difference
+## 🥊 Native Form vs. Traditional Form Libraries
 
-| Traditional Form Libraries (RHF / Formik) | Native Form (This Library) |
-| :--- | :--- |
-| ❌ Manually spread `{...register("email")}` on every input | ✅ Standard HTML: `<input name="email" />` |
-| ❌ Require `<Controller>` wrappers for custom UI components | ✅ Works directly on native DOM elements |
-| ❌ `<Controller>` wrappers re-render on every keystroke | ✅ Uncontrolled DOM inputs keep state in the browser |
-| ❌ Manual parsing or per-field flags for numbers and booleans | ✅ Automatic type coercion (`type="number"`, checkboxes) |
-| ❌ Custom Context setup required for multi-step memory | ✅ Built-in memory hydration across unmounted steps |
+| Feature | Native Form | React Hook Form | Formik |
+| :--- | :---: | :---: | :---: |
+| **Field State Model** | **Uncontrolled DOM-First** (`name="..."`) | Ref Binding (`{...register()}`) | React Context (`getFieldProps`) |
+| **Custom UI Wrappers** | **0 wrappers** (works with Shadcn / MUI) | `<Controller>` required | `<Field>` / `<FastField>` wrappers |
+| **Keystroke Re-renders** | **0 keystroke re-renders** | Minimal (Uncontrolled) | Re-renders on every change |
+| **Type Coercion** | **Automatic** (`number`, `boolean`, `array`) | Per-field flag (`valueAsNumber`) | Manual conversion |
+| **Multi-Step Memory** | **Built-in** (`preserveUnmountedValues`) | `shouldUnregister: false` | Manual state store |
+| **Framework Support** | **Framework-Agnostic Core** + React 18/19 | React Only | React Only |
+| **StrictMode & SSR** | ✅ **Verified** ([StrictMode](packages/react/test/StrictModeAndSSR.test.tsx) / [SSR](packages/react/test/ssr.test.tsx)) | ✅ Supported | ⚠️ Legacy warnings |
 
 ```tsx
 // ❌ Traditional React Form Libraries (Boilerplate-heavy)
@@ -187,22 +188,43 @@ See the full runnable demo in [`examples/react19-shadcn`](examples/react19-shadc
 
 ---
 
-## 📊 Architecture & Design Comparison
+## 🌐 Works Outside React (Vanilla JS / Vue / Svelte / Web Components)
 
-| Architectural Feature | Native Form | React Hook Form | Formik |
-| :--- | :---: | :---: | :---: |
-| **Field State Model** | **Uncontrolled DOM-First** | Ref Binding (`{...register()}`) | React Context (`getFieldProps`) |
-| **Component Boilerplate** | **0 wrappers** (Standard HTML `<input>`) | `<Controller>` required for custom UI | `<Field>` / `<FastField>` wrappers |
-| **Re-render Profile** | **Minimal** (Uncontrolled DOM) | Minimal (Uncontrolled) | Re-renders on every change |
-| **DOM-to-Schema Type Coercion** | **Automatic** (`number`, `boolean`, `array`) | Per-field flag (`valueAsNumber`) | Manual conversion |
-| **Runtime Architecture** | **Framework-Agnostic** (Vanilla/Vue/Svelte) | React Only | React Only |
-| **Multi-Step Memory Gating** | **Built-in** (`preserveUnmountedValues`) | `shouldUnregister: false` | Manual state store |
-| **React 18 & 19 StrictMode** | ✅ **Verified idempotent lifecycle** ([tests](packages/react/test/StrictModeAndSSR.test.tsx)) | ✅ Supported | ⚠️ Legacy warnings |
-| **Next.js SSR Hydration** | ✅ **100% Native HTML match** ([tests](packages/react/test/ssr.test.tsx)) | ✅ Supported | ⚠️ Component mismatches |
+`@native-form/core` has **zero runtime dependencies** and attaches directly to any `<form>` element without a framework:
 
-> 🔍 **Auditable Test Proof**: All lifecycle and rendering claims are backed by automated tests:
-> - **React 18/19 StrictMode**: Mount $\to$ unmount $\to$ remount idempotency, 1:1 event listener detachment, observer disconnects, and in-flight timer cancellations are verified in [`packages/react/test/StrictModeAndSSR.test.tsx`](packages/react/test/StrictModeAndSSR.test.tsx).
-> - **SSR & Hydration**: Pure Node SSR rendering (`renderToString`) without DOM globals (`window`/`document`), zero `useLayoutEffect` warnings, client hydration (`hydrateRoot`) with zero mismatches, and dynamic post-hydration field discovery are verified in [`packages/react/test/ssr.test.tsx`](packages/react/test/ssr.test.tsx) and [`packages/react/test/StrictModeAndSSR.test.tsx`](packages/react/test/StrictModeAndSSR.test.tsx).
+```ts
+import { Runtime } from "@native-form/core";
+import { zodResolver } from "@native-form/zod";
+import { z } from "zod";
+
+const form = document.querySelector("form")!;
+
+const runtime = new Runtime({
+  mode: "onSubmit",
+  serializationMode: "typed",
+  schema: zodResolver(z.object({ email: z.string().email(), age: z.number().min(18) })),
+  onSubmit: (values) => console.log("Validated:", values),
+});
+
+runtime.mount(form);
+```
+
+See [`packages/core/README.md`](packages/core/README.md) for Vanilla JS, Vue, Svelte, and Web Component examples.
+
+---
+
+## ⚖️ Best Fit
+
+- **Native HTML & UI Libraries**: Ideal for standard HTML forms, Shadcn/Radix/MUI components, Next.js Server Actions, React 19 `useActionState`, and multi-step wizards with zero `{...register()}` boilerplate and zero keystroke re-renders.
+- **Custom Non-DOM Widgets**: Rich-text editors or custom widgets without a native `<input>` can still integrate cleanly using `useField` or a synced `<input type="hidden" name="..." />`.
+
+---
+
+## 🔍 Auditable Test Proof
+
+All lifecycle and rendering claims are backed by automated tests:
+- **React 18/19 StrictMode**: Mount → unmount → remount idempotency, 1:1 event listener detachment, observer disconnects, and in-flight timer cancellations are verified in [`packages/react/test/StrictModeAndSSR.test.tsx`](packages/react/test/StrictModeAndSSR.test.tsx).
+- **SSR & Hydration**: Pure Node SSR rendering (`renderToString`) without DOM globals (`window`/`document`), zero `useLayoutEffect` warnings, client hydration (`hydrateRoot`) with zero mismatches, and dynamic post-hydration field discovery are verified in [`packages/react/test/ssr.test.tsx`](packages/react/test/ssr.test.tsx) and [`packages/react/test/StrictModeAndSSR.test.tsx`](packages/react/test/StrictModeAndSSR.test.tsx).
 
 ---
 
